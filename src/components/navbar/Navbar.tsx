@@ -28,7 +28,10 @@ export default function Navbar() {
   router.refresh();
 }
 
-
+const handleMobileCartClick = () => {
+  setOpen(false);
+  setCartOpen(true);
+};
 
 
   return (
@@ -154,13 +157,19 @@ export default function Navbar() {
             </div>
             <button
               type="button"
+              onClick={handleMobileCartClick}
               className="flex items-center gap-3 text-sm font-medium text-text transition hover:text-primary"
             >
               <div className="relative">
                 <FiShoppingBag size={21} />
-                <span className="absolute -right-2 -top-2 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[9px] text-white">
+                {/* <span className="absolute -right-2 -top-2 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[9px] text-white">
                   3
-                </span>
+                </span> */}
+                 {totalItems > 0 && (
+      <span className="absolute -right-2 -top-2 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[9px] text-white">
+        {totalItems}
+      </span>
+    )}
               </div>
               <span>Cart</span>
             </button>
